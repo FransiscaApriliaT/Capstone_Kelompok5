@@ -30,14 +30,16 @@
             <a href="utama.html" class="text-white border-b-2 border-[#C5A358] pb-1">Dashboard</a>
             <a href="lapor.html" class="text-gray-500 hover:text-white transition">Lapor</a>
             <a href="statistik.html" class="text-gray-500 hover:text-white transition">Statistik</a>
-            <a href="#" class="text-gray-500 hover:text-white transition opacity-50">Reports</a>
+            <a href="reports.html" class="text-gray-500 hover:text-white transition opacity-50">Reports</a>
         </nav>
-        <div class="flex items-center gap-4">
-            <span class="text-gray-400">🔔</span>
-            <div class="w-8 h-8 rounded-full bg-gray-700 border border-gray-600 overflow-hidden">
-                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Fransisca" alt="Profile">
-            </div>
+
+        <div class="flex items-center gap-4 text-gray-400">
+        <i data-lucide="bell" class="w-4 h-4 cursor-pointer hover:text-white"></i>
+        <i data-lucide="settings" class="w-4 h-4 cursor-pointer hover:text-white"></i>
+        <div class="w-7 h-7 rounded-full bg-gray-800 border border-gray-700 overflow-hidden">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Fransisca" alt="User">
         </div>
+    </div>
     </header>
 
     <main class="max-w-[1400px] mx-auto p-10">
@@ -106,16 +108,20 @@
         </div>
     </main>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
+        // Inisialisasi Ikon Lucide (WAJIB)
+        lucide.createIcons();
+
         // Inisialisasi peta ke koordinat Palu
         const map = L.map('map', {
             zoomControl: false // Kita pindahkan posisi zoom nantinya
         }).setView([-0.8917, 119.8707], 13);
 
         // Menggunakan Tile Layer Dark Mode (CartoDB)
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; OpenStreetMap'
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
         }).addTo(map);
 
         // Tambahkan tombol zoom di pojok kanan bawah agar tidak menutupi navigasi
