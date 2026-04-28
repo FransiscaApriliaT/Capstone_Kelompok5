@@ -5,9 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.tailwindcss.com"></script>
     <title>Statistik Keamanan - SIK PALU</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
-        .progress-bg { bg-color: #1a1a1a; }
-        .gold-accent { color: #C5A358; }
+        /* Memastikan kontainer map memiliki tinggi dan warna dasar gelap */
+        #map { height: 100%; width: 100%; background: #0d0d0d; }
+        .leaflet-container { font-family: inherit; }
+        .leaflet-bar a { background-color: #1a1a1a !important; color: #C5A358 !important; border: 1px solid #333 !important; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0d0d0d; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
     </style>
 </head>
 <body class="bg-[#0d0d0d] text-white font-sans selection:bg-[#C5A358]/30">
@@ -25,11 +31,10 @@
     <main class="max-w-[1400px] mx-auto py-12 px-10">
         <h1 class="text-4xl font-bold text-center tracking-[0.2em] uppercase mb-12">Statistik Keamanan Wilayah</h1>
 
-        <div class="w-full h-[450px] bg-[#141414] border border-gray-800 rounded-xl mb-10 overflow-hidden relative">
-            <img src="https://api.placeholder.com/1200/450" class="w-full h-full object-cover opacity-30 grayscale" alt="Map Palu">
-            <div class="absolute top-4 right-4 space-y-2">
-                <button class="bg-[#1a1a1a] p-2 border border-gray-700 block">+</button>
-                <button class="bg-[#1a1a1a] p-2 border border-gray-700 block">-</button>
+        <div class="w-full h-[450px] bg-[#141414] border border-gray-800 rounded-xl mb-10 overflow-hidden relative shadow-2xl">
+            <div id="map"></div> <div class="absolute top-4 left-4 z-[1000] bg-black/80 p-4 border border-gray-800 backdrop-blur-md">
+                <div class="text-[10px] text-[#C5A358] font-bold tracking-widest uppercase mb-1">Live Statistics</div>
+                <div class="text-[9px] text-gray-400 uppercase tracking-tighter">Sector: Central Palu Operations</div>
             </div>
         </div>
 
@@ -79,37 +84,45 @@
         </section>
 
         <div class="grid grid-cols-12 gap-10">
-            <div class="col-span-4 bg-[#141414] p-8 rounded-xl border border-gray-800">
+            <div class="col-span-12 lg:col-span-4 bg-[#141414] p-8 rounded-xl border border-gray-800">
                 <h3 class="text-xs font-bold tracking-[0.2em] uppercase mb-10 flex items-center gap-2">
                     <span class="w-1 h-4 bg-[#C5A358]"></span> Klasifikasi Insiden
                 </h3>
-                <div class="space-y-8">
+                <div class="space-y-10">
                     <div>
-                        <div class="flex justify-between text-[10px] mb-2 font-bold uppercase tracking-widest">
-                            <span>Pencurian</span>
-                            <span class="text-[#C5A358]">40%</span>
+                        <div class="flex justify-between text-[10px] mb-3 font-bold uppercase tracking-widest">
+                            <span class="text-gray-400">01. Pencurian</span>
+                            <span class="text-[#C5A358]">58 Kasus</span>
                         </div>
-                        <div class="w-full h-1 bg-gray-800 rounded-full overflow-hidden">
-                            <div class="h-full bg-[#C5A358] w-[40%]"></div>
+                        <div class="w-full h-[3px] bg-gray-900 rounded-full overflow-hidden">
+                            <div class="h-full bg-[#C5A358] w-[40%] shadow-[0_0_10px_#C5A358]"></div>
                         </div>
                     </div>
                     <div>
-                        <div class="flex justify-between text-[10px] mb-2 font-bold uppercase tracking-widest">
-                            <span>Perkelahian</span>
-                            <span class="text-[#C5A358]">30%</span>
+                        <div class="flex justify-between text-[10px] mb-3 font-bold uppercase tracking-widest">
+                            <span class="text-gray-400">02. Perkelahian</span>
+                            <span class="text-[#C5A358]">32 Kasus</span>
                         </div>
-                        <div class="w-full h-1 bg-gray-800 rounded-full overflow-hidden">
+                        <div class="w-full h-[3px] bg-gray-900 rounded-full overflow-hidden">
                             <div class="h-full bg-[#C5A358] w-[30%]"></div>
                         </div>
                     </div>
                     <div>
-                        <div class="flex justify-between text-[10px] mb-2 font-bold uppercase tracking-widest">
-                            <span>Lainnya</span>
-                            <span class="text-[#C5A358]">30%</span>
+                        <div class="flex justify-between text-[10px] mb-3 font-bold uppercase tracking-widest">
+                            <span class="text-gray-400">03. Narkoba/Lainnya</span>
+                            <span class="text-[#C5A358]">14 Kasus</span>
                         </div>
-                        <div class="w-full h-1 bg-gray-800 rounded-full overflow-hidden">
-                            <div class="h-full bg-gray-600 w-[30%]"></div>
+                        <div class="w-full h-[3px] bg-gray-900 rounded-full overflow-hidden">
+                            <div class="h-full bg-gray-600 w-[15%]"></div>
                         </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-gray-800/50">
+                    <div class="bg-amber-500/5 p-4 rounded border border-amber-500/10">
+                        <p class="text-[9px] leading-relaxed text-amber-200/50 uppercase tracking-tighter">
+                            Anomali terdeteksi pada sektor Palu Selatan. Peningkatan laporan 12% dibandingkan bulan Desember.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -163,5 +176,29 @@
         *Data dihitung berdasarkan laporan resmi periode berjalan. Klasifikasi mengikuti standar protokol penanganan taktis.
     </footer>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Inisialisasi peta ke koordinat Palu
+        const map = L.map('map', { zoomControl: false }).setView([-0.8917, 119.8707], 13);
+        
+        // Memakai tile layer gelap agar sesuai estetika "Tactical"
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Menambahkan Custom Zoom Control di pojok kanan bawah
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+        // Contoh Marker untuk statistik (Hotspots)
+        const hotSpotIcon = L.divIcon({
+            className: 'custom-div-icon',
+            html: "<div style='background-color:#C5A358; width:12px; height:12px; border-radius:50%; border:2px solid white; box-shadow: 0 0 10px #C5A358;'></div>",
+            iconSize: [12, 12],
+            iconAnchor: [6, 6]
+        });
+
+        L.marker([-0.8917, 119.8707], {icon: hotSpotIcon}).addTo(map).bindPopup("<b>Hotspot:</b> Besusu Tengah");
+        L.marker([-0.9000, 119.8600], {icon: hotSpotIcon}).addTo(map).bindPopup("<b>Hotspot:</b> Palu Barat");
+    </script>
 </body>
 </html>
