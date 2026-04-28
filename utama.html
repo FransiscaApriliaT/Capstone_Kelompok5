@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Dashboard - SIK PALU</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        /* Penyesuaian agar peta sesuai tema Dark Mode */
+        .leaflet-container {
+            background: #0d0d0d !important;
+        }
+        .leaflet-bar a {
+            background-color: #1a1a1a !important;
+            color: #C5A358 !important;
+            border: 1px solid #333 !important;
+        }
+        .leaflet-vignette {
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.8);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-[#0d0d0d] text-white font-sans selection:bg-amber-500/30">
+
+    <header class="flex justify-between items-center px-10 py-6 border-b border-gray-800 bg-[#0d0d0d]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="text-sm font-bold tracking-[0.3em] text-[#C5A358] uppercase">Tactical Command: Palu</div>
+        <nav class="flex gap-8 text-[11px] font-semibold tracking-widest uppercase">
+            <a href="utama.html" class="text-white border-b-2 border-[#C5A358] pb-1">Dashboard</a>
+            <a href="lapor.html" class="text-gray-500 hover:text-white transition">Lapor</a>
+            <a href="statistik.html" class="text-gray-500 hover:text-white transition">Statistik</a>
+            <a href="#" class="text-gray-500 hover:text-white transition opacity-50">Reports</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <span class="text-gray-400">🔔</span>
+            <div class="w-8 h-8 rounded-full bg-gray-700 border border-gray-600 overflow-hidden">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Fransisca" alt="Profile">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1400px] mx-auto p-10">
+        <section class="text-center py-20 bg-[url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072')] bg-cover bg-center rounded-3xl mb-10 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/75 backdrop-blur-[1px]"></div>
+            <div class="relative z-10 px-6">
+                <h1 class="text-5xl md:text-6xl font-bold tracking-tighter mb-4 leading-tight uppercase">
+                    Sistem Informasi <br> <span class="text-[#C5A358]">Keamanan Wilayah</span> <br> Kota Palu
+                </h1>
+                <p class="text-gray-400 max-w-xl mx-auto text-sm leading-relaxed tracking-wide">
+                    Pemantauan keamanan terpusat berbasis Deep Learning. Deteksi ancaman real-time untuk menjamin stabilitas keamanan di wilayah Sulawesi Tengah.
+                </p>
+            </div>
+        </section>
+
+        <div class="bg-red-950/20 border border-red-900/40 p-3 rounded-lg mb-10 flex justify-between items-center text-[10px] tracking-widest uppercase font-bold text-red-500 animate-pulse">
+            <span>⚠️ STATUS: WASPADA! Pantau wilayah titik merah secara berkala</span>
+            <span class="opacity-50">PROTOCOL 12-A ACTIVE</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8">
+            <div class="col-span-12 lg:col-span-3 space-y-4">
+                <h3 class="text-[10px] tracking-[0.2em] font-bold text-gray-500 uppercase mb-4 flex items-center gap-2">
+                    <span class="w-1 h-3 bg-[#C5A358]"></span> Operational Overview
+                </h3>
+                
+                <div class="bg-[#141414] p-6 rounded-xl border-l-4 border-red-600 shadow-lg">
+                    <span class="text-[10px] bg-red-600 text-white px-2 py-0.5 rounded font-black">HIGH RISK</span>
+                    <div class="text-4xl font-bold mt-2 tabular-nums">12</div>
+                    <div class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Wilayah Rawan Insiden</div>
+                </div>
+
+                <div class="bg-[#141414] p-6 rounded-xl border-l-4 border-amber-600 shadow-lg">
+                    <span class="text-[10px] bg-amber-600 text-white px-2 py-0.5 rounded font-black">MODERATE</span>
+                    <div class="text-4xl font-bold mt-2 tabular-nums">08</div>
+                    <div class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Wilayah Pantauan Sedang</div>
+                </div>
+
+                <div class="bg-[#141414] p-6 rounded-xl border-l-4 border-emerald-600 shadow-lg">
+                    <span class="text-[10px] bg-emerald-600 text-white px-2 py-0.5 rounded font-black">LOW RISK</span>
+                    <div class="text-4xl font-bold mt-2 tabular-nums">05</div>
+                    <div class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">Wilayah Kondisi Aman</div>
+                </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-9 bg-[#141414] rounded-2xl border border-gray-800 p-6 flex flex-col">
+                <div class="flex justify-between items-center mb-6 px-2">
+                    <h3 class="font-bold tracking-widest uppercase text-sm">Visualisasi Geospasial: Palu</h3>
+                    <span id="coords" class="text-[10px] text-[#C5A358] font-mono tracking-tighter">LAT: -0.8917 | LONG: 119.8707</span>
+                </div>
+                
+                <div class="relative flex-1 min-h-[450px]">
+                    <div id="map" class="absolute inset-0 rounded-xl border border-gray-800 z-0 shadow-inner"></div>
+                    <div class="absolute inset-0 rounded-xl pointer-events-none border border-white/5 shadow-[inset_0_0_80px_rgba(0,0,0,0.9)] z-10"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-4 mt-10">
+            <a href="lapor.html" class="flex-1 bg-[#D9B990] hover:bg-[#c4a67f] text-black font-black py-6 rounded-xl text-center uppercase tracking-[0.3em] text-xs transition-all flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(217,185,144,0.2)]">
+                <span class="text-lg">●</span> Kirim Laporan Kejadian
+            </a>
+            <a href="statistik.html" class="flex-1 bg-[#1a1a1a] border border-gray-800 hover:bg-[#222] text-white font-black py-6 rounded-xl text-center uppercase tracking-[0.3em] text-xs transition-all flex items-center justify-center gap-3">
+                📈 Analisis Statistik Keamanan
+            </a>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Inisialisasi peta ke koordinat Palu
+        const map = L.map('map', {
+            zoomControl: false // Kita pindahkan posisi zoom nantinya
+        }).setView([-0.8917, 119.8707], 13);
+
+        // Menggunakan Tile Layer Dark Mode (CartoDB)
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        // Tambahkan tombol zoom di pojok kanan bawah agar tidak menutupi navigasi
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+        // Tambahkan marker contoh titik kejadian (Besusu/Palu Timur)
+        const marker = L.marker([-0.8917, 119.8707]).addTo(map)
+            .bindPopup('<b class="text-black">Titik Pusat Komando</b><br><span class="text-black">Status: Aktif</span>');
+
+        // Update koordinat saat peta digeser
+        map.on('move', function() {
+            const center = map.getCenter();
+            document.getElementById('coords').innerText = 
+                `LAT: ${center.lat.toFixed(4)} | LONG: ${center.lng.toFixed(4)}`;
+        });
+    </script>
+</body>
+</html>

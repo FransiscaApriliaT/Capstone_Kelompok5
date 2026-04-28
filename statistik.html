@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Statistik Keamanan - SIK PALU</title>
+    <style>
+        .progress-bg { bg-color: #1a1a1a; }
+        .gold-accent { color: #C5A358; }
+    </style>
+</head>
+<body class="bg-[#0d0d0d] text-white font-sans selection:bg-[#C5A358]/30">
+
+    <header class="flex justify-between items-center px-10 py-6 border-b border-gray-800 bg-[#0d0d0d]">
+        <div class="text-sm font-bold tracking-[0.3em] text-[#C5A358] uppercase">Tactical Authority</div>
+        <nav class="flex gap-8 text-[11px] font-semibold tracking-widest uppercase">
+            <a href="utama.html" class="text-gray-500 hover:text-white transition">Dashboard</a>
+            <a href="lapor.html" class="text-gray-500 hover:text-white transition">Lapor</a>
+            <a href="statistik.html" class="text-white border-b-2 border-[#C5A358] pb-1">Statistik</a>
+            <a href="#" class="text-gray-500 hover:text-white transition opacity-50">Reports</a>
+        </nav>
+    </header>
+
+    <main class="max-w-[1400px] mx-auto py-12 px-10">
+        <h1 class="text-4xl font-bold text-center tracking-[0.2em] uppercase mb-12">Statistik Keamanan Wilayah</h1>
+
+        <div class="w-full h-[450px] bg-[#141414] border border-gray-800 rounded-xl mb-10 overflow-hidden relative">
+            <img src="https://api.placeholder.com/1200/450" class="w-full h-full object-cover opacity-30 grayscale" alt="Map Palu">
+            <div class="absolute top-4 right-4 space-y-2">
+                <button class="bg-[#1a1a1a] p-2 border border-gray-700 block">+</button>
+                <button class="bg-[#1a1a1a] p-2 border border-gray-700 block">-</button>
+            </div>
+        </div>
+
+        <section class="bg-[#141414] p-8 rounded-xl border border-gray-800 mb-10">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="text-xs font-bold tracking-[0.2em] uppercase flex items-center gap-2">
+                    <span class="w-1 h-4 bg-[#C5A358]"></span> Kejadian Bulanan
+                </h3>
+                <div class="flex gap-6 text-[10px] tracking-widest uppercase font-bold">
+                    <div class="flex items-center gap-2"><div class="w-3 h-3 bg-[#D9B990]"></div> Total Kasus</div>
+                    <div class="flex items-center gap-2"><div class="w-3 h-3 border border-[#D9B990]"></div> Penyelesaian</div>
+                </div>
+            </div>
+            
+            <div class="flex justify-around items-end h-64 border-b border-gray-800 pb-4">
+                <div class="flex flex-col items-center gap-3 w-20">
+                    <div class="w-10 bg-[#333] relative h-40">
+                        <div class="absolute bottom-0 w-full bg-[#D9B990]/60 h-[70%]"></div>
+                    </div>
+                    <span class="text-[10px] text-gray-500 uppercase font-bold">Sep</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 w-20">
+                    <div class="w-10 bg-[#333] relative h-48">
+                        <div class="absolute bottom-0 w-full bg-[#D9B990]/60 h-[80%]"></div>
+                    </div>
+                    <span class="text-[10px] text-gray-500 uppercase font-bold">Okt</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 w-20">
+                    <div class="w-10 bg-[#333] relative h-36">
+                        <div class="absolute bottom-0 w-full bg-[#D9B990]/60 h-[50%]"></div>
+                    </div>
+                    <span class="text-[10px] text-gray-500 uppercase font-bold">Nov</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 w-20">
+                    <div class="w-10 bg-[#333] relative h-52">
+                        <div class="absolute bottom-0 w-full bg-[#D9B990]/60 h-[85%]"></div>
+                    </div>
+                    <span class="text-[10px] text-gray-500 uppercase font-bold">Des</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 w-20">
+                    <div class="w-10 bg-[#333] relative h-56 border-x border-t border-[#D9B990]/30">
+                        <div class="absolute bottom-0 w-full bg-[#D9B990] h-[75%] shadow-[0_0_15px_rgba(217,185,144,0.3)]"></div>
+                    </div>
+                    <span class="text-[10px] text-[#D9B990] uppercase font-bold">Jan</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-12 gap-10">
+            <div class="col-span-4 bg-[#141414] p-8 rounded-xl border border-gray-800">
+                <h3 class="text-xs font-bold tracking-[0.2em] uppercase mb-10 flex items-center gap-2">
+                    <span class="w-1 h-4 bg-[#C5A358]"></span> Klasifikasi Insiden
+                </h3>
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2 font-bold uppercase tracking-widest">
+                            <span>Pencurian</span>
+                            <span class="text-[#C5A358]">40%</span>
+                        </div>
+                        <div class="w-full h-1 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-[#C5A358] w-[40%]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2 font-bold uppercase tracking-widest">
+                            <span>Perkelahian</span>
+                            <span class="text-[#C5A358]">30%</span>
+                        </div>
+                        <div class="w-full h-1 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-[#C5A358] w-[30%]"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2 font-bold uppercase tracking-widest">
+                            <span>Lainnya</span>
+                            <span class="text-[#C5A358]">30%</span>
+                        </div>
+                        <div class="w-full h-1 bg-gray-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gray-600 w-[30%]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-8 bg-[#141414] p-8 rounded-xl border border-gray-800">
+                <div class="flex justify-between items-center mb-8">
+                    <h3 class="text-xs font-bold tracking-[0.2em] uppercase">Log Kejadian Terakhir</h3>
+                    <button class="text-[9px] border border-gray-700 px-3 py-1 uppercase tracking-widest hover:bg-white/5">Export Log</button>
+                </div>
+                <table class="w-full text-[10px] tracking-widest uppercase">
+                    <thead class="text-gray-500 border-b border-gray-800">
+                        <tr>
+                            <th class="pb-4 font-bold">Timestamp</th>
+                            <th class="pb-4 font-bold">Kategori</th>
+                            <th class="pb-4 font-bold">Lokasi</th>
+                            <th class="pb-4 font-bold text-right">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-800/50">
+                        <tr class="hover:bg-white/[0.02] transition">
+                            <td class="py-4 font-medium">04 Jan | 23:14</td>
+                            <td class="py-4 text-[#D9B990]">Pencurian</td>
+                            <td class="py-4 text-gray-400">Jl. Sudirman, Besusu</td>
+                            <td class="py-4 text-right"><span class="bg-amber-900/30 text-amber-500 px-2 py-1 rounded-sm border border-amber-900/50">Dalam Proses</span></td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02] transition">
+                            <td class="py-4 font-medium">04 Jan | 19:45</td>
+                            <td class="py-4 text-[#D9B990]">Perkelahian</td>
+                            <td class="py-4 text-gray-400">Pasar Inpres, Palu Barat</td>
+                            <td class="py-4 text-right"><span class="bg-emerald-900/30 text-emerald-500 px-2 py-1 rounded-sm border border-emerald-900/50 text-[8px]">Selesai</span></td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02] transition">
+                            <td class="py-4 font-medium">03 Jan | 02:20</td>
+                            <td class="py-4 text-[#D9B990]">Pencurian</td>
+                            <td class="py-4 text-gray-400">Tatanga Indah Block C</td>
+                            <td class="py-4 text-right"><span class="bg-emerald-900/30 text-emerald-500 px-2 py-1 rounded-sm border border-emerald-900/50 text-[8px]">Selesai</span></td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02] transition text-red-500">
+                            <td class="py-4 font-medium text-red-400">02 Jan | 21:05</td>
+                            <td class="py-4">Narkoba</td>
+                            <td class="py-4 text-red-900">Besusu Tengah</td>
+                            <td class="py-4 text-right"><span class="bg-red-600 text-white px-2 py-1 rounded-sm text-[8px]">Pengejaran</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="p-10 text-[9px] text-gray-600 uppercase tracking-widest leading-loose">
+        *Data dihitung berdasarkan laporan resmi periode berjalan. Klasifikasi mengikuti standar protokol penanganan taktis.
+    </footer>
+
+</body>
+</html>

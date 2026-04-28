@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Lapor Kejadian - SIK PALU</title>
+</head>
+<body class="bg-[#0d0d0d] text-white font-sans selection:bg-amber-500/30">
+
+    <header class="flex justify-between items-center px-10 py-6 border-b border-gray-800 bg-[#0d0d0d]">
+        <div class="text-sm font-bold tracking-[0.3em] text-[#C5A358] uppercase">Tactical Authority</div>
+        <nav class="flex gap-8 text-[11px] font-semibold tracking-widest uppercase">
+            <a href="utama.html" class="text-gray-500 hover:text-white transition">Dashboard</a>
+            <a href="lapor.html" class="text-white border-b-2 border-[#C5A358] pb-1">Lapor</a>
+            <a href="statistik.html" class="text-gray-500 hover:text-white transition">Statistik</a>
+            <a href="#" class="text-gray-500 hover:text-white transition">Reports</a>
+        </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-16 px-6">
+        <h1 class="text-4xl font-bold text-center tracking-[0.2em] uppercase mb-16">Laporan Kejadian</h1>
+
+        <form class="space-y-12">
+            <div class="space-y-6">
+                <h3 class="text-xs font-bold tracking-[0.2em] text-[#C5A358] uppercase flex items-center gap-2">
+                    <span class="w-1 h-4 bg-[#C5A358]"></span> Informasi Pelapor
+                </h3>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Nama Lengkap</label>
+                        <input type="text" placeholder="Entry officer/witness name" class="w-full bg-[#141414] border border-gray-800 rounded-lg p-4 text-sm focus:outline-none focus:border-[#C5A358] transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Nomor Telepon</label>
+                        <input type="text" placeholder="+62 8XX XXXX" class="w-full bg-[#141414] border border-gray-800 rounded-lg p-4 text-sm focus:outline-none focus:border-[#C5A358] transition">
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <h3 class="text-xs font-bold tracking-[0.2em] text-[#C5A358] uppercase flex items-center gap-2">
+                    <span class="w-1 h-4 bg-[#C5A358]"></span> Detail Kejadian
+                </h3>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Tanggal Kejadian</label>
+                        <input type="date" class="w-full bg-[#141414] border border-gray-800 rounded-lg p-4 text-sm focus:outline-none focus:border-[#C5A358] transition [color-scheme:dark]">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Waktu Kejadian</label>
+                        <input type="time" class="w-full bg-[#141414] border border-gray-800 rounded-lg p-4 text-sm focus:outline-none focus:border-[#C5A358] transition [color-scheme:dark]">
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Tipe Kejadian</label>
+                    <select class="w-full bg-[#141414] border border-gray-800 rounded-lg p-4 text-sm focus:outline-none focus:border-[#C5A358] transition">
+                        <option>Gangguan Keamanan</option>
+                        <option>Pencurian</option>
+                        <option>Kecelakaan</option>
+                    </select>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Deskripsi Kronologi</label>
+                    <textarea rows="4" placeholder="Provide detailed tactical observation..." class="w-full bg-[#141414] border border-gray-800 rounded-lg p-4 text-sm focus:outline-none focus:border-[#C5A358] transition"></textarea>
+                </div>
+            </div>
+
+            <div class="flex gap-4 pt-10">
+                <button type="submit" class="flex-1 bg-[#D9B990] hover:bg-[#c4a67f] text-black font-bold py-4 rounded-lg uppercase tracking-widest text-xs transition-all">
+                    Kirim Laporan
+                </button>
+                <a href="index.html" class="flex-1 bg-transparent border border-gray-800 hover:bg-gray-900 text-gray-400 font-bold py-4 rounded-lg uppercase tracking-widest text-xs text-center transition-all">
+                    Cancel & Discard Data
+                </a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
